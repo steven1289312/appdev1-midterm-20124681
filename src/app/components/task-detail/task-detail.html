@@ -1,0 +1,34 @@
+@if (task) {
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-body">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <h2 class="mb-1">{{ task.title }}</h2>
+          <span class="badge" [ngClass]="getStatusBadgeClass(task.status)">{{ task.status }}</span>
+        </div>
+
+        <a routerLink="/tasks" class="btn btn-outline-secondary">Back to Task List</a>
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav nav-pills mb-3">
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [routerLink]="['/tasks', taskId, 'info']"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Info
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="['/tasks', taskId, 'edit']" routerLinkActive="active">Edit</a>
+    </li>
+  </ul>
+
+  <router-outlet></router-outlet>
+} @else {
+  <div class="alert alert-danger">Task not found.</div>
+}

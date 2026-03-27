@@ -1,0 +1,52 @@
+@if (task) {
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h4 class="mb-3">Edit Task</h4>
+
+      <form (ngSubmit)="updateTask()">
+        <div class="mb-3">
+          <label for="editTitle" class="form-label">Title</label>
+          <input id="editTitle" name="editTitle" type="text" class="form-control" [(ngModel)]="task.title" />
+        </div>
+
+        <div class="mb-3">
+          <label for="editDescription" class="form-label">Description</label>
+          <textarea
+            id="editDescription"
+            name="editDescription"
+            rows="4"
+            class="form-control"
+            [(ngModel)]="task.description"
+          ></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="editDueDate" class="form-label">Due Date</label>
+            <input id="editDueDate" name="editDueDate" type="date" class="form-control" [(ngModel)]="task.dueDate" />
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label for="editStatus" class="form-label">Status</label>
+            <select id="editStatus" name="editStatus" class="form-select" [(ngModel)]="task.status">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label for="editPriority" class="form-label">Priority</label>
+            <select id="editPriority" name="editPriority" class="form-select" [(ngModel)]="task.priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Task</button>
+      </form>
+    </div>
+  </div>
+}
